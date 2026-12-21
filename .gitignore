@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+model/
+results/
+readme_01.md
