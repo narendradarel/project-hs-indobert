@@ -1,0 +1,7 @@
+pandas==3.0.6
+matplotlib==3.11.2
+scikit-learn==1.9.1
+torch
+transformers==5.27.1
+datasets==5.2.0
+accelerate==1.16.0
