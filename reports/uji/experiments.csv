@@ -1,0 +1,2 @@
+nama,lr,batch,epochs,accuracy,precision,recall,f1
+E1,2e-05,16,1,0.545,0.4827586206896552,0.4772727272727273,0.48

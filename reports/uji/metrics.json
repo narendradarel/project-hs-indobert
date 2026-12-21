@@ -1,0 +1,27 @@
+{
+  "accuracy": 0.53,
+  "precision": 0.4375,
+  "recall": 0.32558139534883723,
+  "f1": 0.37333333333333335,
+  "f1_macro": 0.4986666666666667,
+  "confusion_matrix": [
+    [
+      78,
+      36
+    ],
+    [
+      58,
+      28
+    ]
+  ],
+  "n_test": 200,
+  "model_name": "indolem/indobert-base-uncased",
+  "best_config": {
+    "nama": "E1",
+    "lr": 2e-05,
+    "batch": 16,
+    "epochs": 1
+  },
+  "max_length": 128,
+  "seed": 42
+}
