@@ -1,0 +1,4 @@
+streamlit==1.68.0
+pandas==3.0.6
+torch
+transformers==5.27.1
