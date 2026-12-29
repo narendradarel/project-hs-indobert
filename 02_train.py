@@ -4,6 +4,16 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import torch
+
+# IndoBERT memakai checkpoint PyTorch lama. PyTorch >=2.6 default-nya
+# weights_only=True, sehingga checkpoint lama gagal dimuat.
+# Checkpoint ini berasal dari model Hugging Face yang dipercaya.
+_torch_load = torch.load
+def _load_legacy_checkpoint(*args, **kwargs):
+    kwargs["weights_only"] = False
+    return _torch_load(*args, **kwargs)
+torch.load = _load_legacy_checkpoint
+
 from datasets import Dataset
 from sklearn.metrics import (accuracy_score, precision_recall_fscore_support,
     f1_score, confusion_matrix, classification_report, ConfusionMatrixDisplay)
@@ -63,7 +73,9 @@ for cfg in EXPERIMENTS:
     model = AutoModelForSequenceClassification.from_pretrained(
         MODEL_NAME, num_labels=2,
         id2label={0: NAMES[0], 1: NAMES[1]},
-        label2id={NAMES[0]: 0, NAMES[1]: 1})
+        label2id={NAMES[0]: 0, NAMES[1]: 1},
+        # Checkpoint IndoBERT lama perlu dimuat dengan mode kompatibilitas ini.
+        weights_only=False)
     args = TrainingArguments(
         output_dir=f"results/{cfg['nama']}", learning_rate=cfg["lr"],
         num_train_epochs=cfg["epochs"],
@@ -87,7 +99,7 @@ for cfg in EXPERIMENTS:
         tokenizer.save_pretrained(FINAL_DIR)
 
 # Test set dipakai SEKALI, hanya untuk model terbaik menurut validation
-model = AutoModelForSequenceClassification.from_pretrained(FINAL_DIR)
+model = AutoModelForSequenceClassification.from_pretrained(FINAL_DIR, weights_only=False)
 trainer = Trainer(model=model, processing_class=tokenizer,
     data_collator=DataCollatorWithPadding(tokenizer),
     args=TrainingArguments(output_dir="results/test", report_to="none",
